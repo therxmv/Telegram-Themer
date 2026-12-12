@@ -73,6 +73,10 @@ start) opens the bot's Mini App on the current theme. "Not now" continues with t
   neither.
 - `domain/ThemeLink.kt` must build the same values as Themer-web's `packages/theme-core/src/link.ts`. The source
   codes are fixed.
+- `BotSheetVisual` shows each case's looping picture (`bot_visual_<case>.xml`), or `bot_visual_<case>_still.xml` when
+  the user turned animations off. Light and dark colours are in `values/` and `values-night/bot_visual_colors.xml`. The
+  vectors are generated from the SVGs in Themer-web (`epic-growth-and-promotion/design/bot-sheet-visuals/`).
+  An iPhone theme file can't hold a photo, so no picture may show one on an iPhone.
 - The sheet's texts never mention price, buying, credits or gifts, because of Google Play's payments policy.
 
 ## Code style

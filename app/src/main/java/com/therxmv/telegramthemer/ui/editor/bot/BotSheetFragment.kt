@@ -29,6 +29,7 @@ class BotSheetFragment : BaseBindingBottomSheetFragment<FragmentBotSheetBinding>
     }
 
     private val case by lazy { BotSheetCase.valueOf(requireNotNull(requireArguments().getString(CASE_KEY))) }
+    private val visual by lazy { BotSheetVisual(case) }
     private val listener get() = activity as? BotSheetListener
 
     override fun onCreateView(
@@ -54,6 +55,12 @@ class BotSheetFragment : BaseBindingBottomSheetFragment<FragmentBotSheetBinding>
         // The sheet isn't draggable, so a collapsed one could hide its buttons for good.
         dialog.behavior.skipCollapsed = true
         dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
+        visual.show(binding.visual)
+    }
+
+    override fun onStop() {
+        visual.stop()
+        super.onStop()
     }
 
     // Back, a tap outside and "Not now" all cancel the dialog; rotation only dismisses it.

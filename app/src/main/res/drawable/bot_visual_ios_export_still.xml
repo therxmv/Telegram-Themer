@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="160dp"
+    android:viewportWidth="320"
+    android:viewportHeight="160">
+    <path
+        android:fillColor="@color/bot_visual_phone_frame"
+        android:pathData="M180 11.5L282 11.5C292.77 11.5 301.5 20.23 301.5 31L301.5 201C301.5 211.77 292.77 220.5 282 220.5L180 220.5C169.23 220.5 160.5 211.77 160.5 201L160.5 31C160.5 20.23 169.23 11.5 180 11.5z" />
+    <group>
+        <clip-path
+            android:pathData="M180 16L282 16C290.28 16 297 22.72 297 31L297 201C297 209.28 290.28 216 282 216L180 216C171.72 216 165 209.28 165 201L165 31C165 22.72 171.72 16 180 16z" />
+        <path
+            android:fillColor="@color/bot_visual_chat_background"
+            android:pathData="M180 16L282 16C290.28 16 297 22.72 297 31L297 201C297 209.28 290.28 216 282 216L180 216C171.72 216 165 209.28 165 201L165 31C165 22.72 171.72 16 180 16z" />
+        <path
+            android:fillColor="@color/bot_visual_chat_in_bubble"
+            android:pathData="M181 88L277 88C281.97 88 286 92.03 286 97L286 131C286 135.97 281.97 140 277 140L181 140C176.03 140 172 135.97 172 131L172 97C172 92.03 176.03 88 181 88z" />
+        <path
+            android:fillColor="@color/bot_visual_chat_in_text"
+            android:pathData="M222.3 102L267.7 102C268.97 102 270 103.03 270 104.3L270 104.3C270 105.57 268.97 106.6 267.7 106.6L222.3 106.6C221.03 106.6 220 105.57 220 104.3L220 104.3C220 103.03 221.03 102 222.3 102z" />
+        <path
+            android:fillColor="@color/bot_visual_chat_subtitle"
+            android:pathData="M222 112L250 112C251.1 112 252 112.9 252 114L252 114C252 115.1 251.1 116 250 116L222 116C220.9 116 220 115.1 220 114L220 114C220 112.9 220.9 112 222 112z" />
+        <group
+            android:translateX="196"
+            android:translateY="114">
+            <path
+                android:fillColor="@color/bot_visual_violet"
+                android:pathData="M-11 -20L11 -20C13.76 -20 16 -17.76 16 -15L16 15C16 17.76 13.76 20 11 20L-11 20C-13.76 20 -16 17.76 -16 15L-16 -15C-16 -17.76 -13.76 -20 -11 -20z" />
+            <path
+                android:fillAlpha="0.45"
+                android:fillColor="#FFFFFF"
+                android:pathData="M7 -20L16 -11H10C8.3 -11 7 -12.3 7 -14z" />
+            <group
+                android:translateY="4"
+                android:scaleX="1.15"
+                android:scaleY="1.15">
+                <path
+                    android:strokeColor="#FFFFFF"
+                    android:strokeWidth="2.3"
+                    android:strokeLineCap="round"
+                    android:strokeLineJoin="round"
+                    android:pathData="M-8.5 -0.8V4.6M-8.5 -4.7V-4.6M-2.3 -4.6C-0.4 -4.6 0.9 -2.7 0.9 0C0.9 2.7 -0.4 4.6 -2.3 4.6C-4.2 4.6 -5.5 2.7 -5.5 0C-5.5 -2.7 -4.2 -4.6 -2.3 -4.6zM8.6 -3.2C8 -4.2 7.1 -4.6 6.2 -4.6C4.7 -4.6 3.7 -3.7 3.7 -2.4C3.7 0.4 8.9 -0.5 8.9 2.2C8.9 3.7 7.7 4.6 6.2 4.6C4.9 4.6 3.9 4 3.4 3" />
+            </group>
+        </group>
+    </group>
+    <path
+        android:fillColor="@color/bot_visual_chat_background"
+        android:pathData="M165 46V31C165 22.715 171.715 16 180 16H282C290.284 16 297 22.715 297 31V46z" />
+    <path
+        android:fillColor="@color/bot_visual_chat_icon"
+        android:pathData="M177 28L181 28C182.66 28 184 29.34 184 31L184 35C184 36.66 182.66 38 181 38L177 38C175.34 38 174 36.66 174 35L174 31C174 29.34 175.34 28 177 28z" />
+    <path
+        android:fillColor="@color/bot_visual_chat_accent"
+        android:pathData="M191.5 33a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0z" />
+    <path
+        android:fillColor="@color/bot_visual_chat_icon"
+        android:pathData="M214.3 27.5L247.7 27.5C248.97 27.5 250 28.53 250 29.8L250 29.8C250 31.07 248.97 32.1 247.7 32.1L214.3 32.1C213.03 32.1 212 31.07 212 29.8L212 29.8C212 28.53 213.03 27.5 214.3 27.5z" />
+    <path
+        android:fillColor="@color/bot_visual_chat_subtitle"
+        android:pathData="M214 34.8L234 34.8C235.1 34.8 236 35.7 236 36.8L236 36.8C236 37.9 235.1 38.8 234 38.8L214 38.8C212.9 38.8 212 37.9 212 36.8L212 36.8C212 35.7 212.9 34.8 214 34.8z" />
+    <path
+        android:fillColor="@color/bot_visual_chat_icon"
+        android:pathData="M285.5 27L285.5 27C286.88 27 288 28.12 288 29.5L288 36.5C288 37.88 286.88 39 285.5 39L285.5 39C284.12 39 283 37.88 283 36.5L283 29.5C283 28.12 284.12 27 285.5 27z" />
+    <path
+        android:fillColor="@color/bot_visual_chat_in_bubble"
+        android:pathData="M179.5 48L230.5 48C234.64 48 238 51.36 238 55.5L238 55.5C238 59.64 234.64 63 230.5 63L179.5 63C175.36 63 172 59.64 172 55.5L172 55.5C172 51.36 175.36 48 179.5 48z" />
+    <path
+        android:fillColor="@color/bot_visual_chat_in_text"
+        android:pathData="M182 53.5L228 53.5C229.1 53.5 230 54.4 230 55.5L230 55.5C230 56.6 229.1 57.5 228 57.5L182 57.5C180.9 57.5 180 56.6 180 55.5L180 55.5C180 54.4 180.9 53.5 182 53.5z" />
+    <path
+        android:fillColor="@color/bot_visual_chat_out_bubble"
+        android:pathData="M239.5 67L282.5 67C286.64 67 290 70.36 290 74.5L290 74.5C290 78.64 286.64 82 282.5 82L239.5 82C235.36 82 232 78.64 232 74.5L232 74.5C232 70.36 235.36 67 239.5 67z" />
+    <path
+        android:fillColor="@color/bot_visual_chat_background"
+        android:pathData="M242 72.5L280 72.5C281.1 72.5 282 73.4 282 74.5L282 74.5C282 75.6 281.1 76.5 280 76.5L242 76.5C240.9 76.5 240 75.6 240 74.5L240 74.5C240 73.4 240.9 72.5 242 72.5z" />
+    <path
+        android:fillColor="@color/bot_visual_phone_frame"
+        android:pathData="M221.5 18L240.5 18C241.88 18 243 19.12 243 20.5L243 20.5C243 21.88 241.88 23 240.5 23L221.5 23C220.12 23 219 21.88 219 20.5L219 20.5C219 19.12 220.12 18 221.5 18z" />
+    <group
+        android:translateX="72"
+        android:translateY="84"
+        android:rotation="-7">
+        <path
+            android:fillColor="@color/bot_visual_shadow"
+            android:pathData="M-30 -46L36 -46C40.42 -46 44 -42.42 44 -38L44 44C44 48.42 40.42 52 36 52L-30 52C-34.42 52 -38 48.42 -38 44L-38 -38C-38 -42.42 -34.42 -46 -30 -46z" />
+        <path
+            android:fillColor="@color/bot_visual_chat_background"
+            android:pathData="M-32 -48L32 -48C36.42 -48 40 -44.42 40 -40L40 40C40 44.42 36.42 48 32 48L-32 48C-36.42 48 -40 44.42 -40 40L-40 -40C-40 -44.42 -36.42 -48 -32 -48z" />
+        <path
+            android:fillColor="@color/bot_visual_violet"
+            android:pathData="M-33 -35a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z" />
+        <path
+            android:fillColor="@color/bot_visual_chat_icon"
+            android:pathData="M-14 -39L12 -39C13.1 -39 14 -38.1 14 -37L14 -37C14 -35.9 13.1 -35 12 -35L-14 -35C-15.1 -35 -16 -35.9 -16 -37L-16 -37C-16 -38.1 -15.1 -39 -14 -39z" />
+        <path
+            android:fillColor="@color/bot_visual_chat_subtitle"
+            android:pathData="M-14.3 -33L0.3 -33C1.24 -33 2 -32.24 2 -31.3L2 -31.3C2 -30.36 1.24 -29.6 0.3 -29.6L-14.3 -29.6C-15.24 -29.6 -16 -30.36 -16 -31.3L-16 -31.3C-16 -32.24 -15.24 -33 -14.3 -33z" />
+        <path
+            android:fillColor="@color/bot_visual_chat_in_bubble"
+            android:pathData="M-26 -21L4 -21C7.87 -21 11 -17.87 11 -14L11 -14C11 -10.13 7.87 -7 4 -7L-26 -7C-29.87 -7 -33 -10.13 -33 -14L-33 -14C-33 -17.87 -29.87 -21 -26 -21z" />
+        <path
+            android:fillColor="@color/bot_visual_chat_in_text"
+            android:pathData="M-24 -16L2 -16C3.1 -16 4 -15.1 4 -14L4 -14C4 -12.9 3.1 -12 2 -12L-24 -12C-25.1 -12 -26 -12.9 -26 -14L-26 -14C-26 -15.1 -25.1 -16 -24 -16z" />
+        <path
+            android:fillColor="@color/bot_visual_violet_bubble"
+            android:pathData="M-6 -2L26 -2C29.87 -2 33 1.13 33 5L33 5C33 8.87 29.87 12 26 12L-6 12C-9.87 12 -13 8.87 -13 5L-13 5C-13 1.13 -9.87 -2 -6 -2z" />
+        <path
+            android:fillColor="@color/bot_visual_chat_background"
+            android:pathData="M-4 3L24 3C25.1 3 26 3.9 26 5L26 5C26 6.1 25.1 7 24 7L-4 7C-5.1 7 -6 6.1 -6 5L-6 5C-6 3.9 -5.1 3 -4 3z" />
+        <path
+            android:fillColor="@color/bot_visual_chat_in_bubble"
+            android:pathData="M-26 17L-4 17C-0.13 17 3 20.13 3 24L3 32C3 35.87 -0.13 39 -4 39L-26 39C-29.87 39 -33 35.87 -33 32L-33 24C-33 20.13 -29.87 17 -26 17z" />
+        <path
+            android:fillColor="@color/bot_visual_chat_in_text"
+            android:pathData="M-24 22.5L-6 22.5C-4.9 22.5 -4 23.4 -4 24.5L-4 24.5C-4 25.6 -4.9 26.5 -6 26.5L-24 26.5C-25.1 26.5 -26 25.6 -26 24.5L-26 24.5C-26 23.4 -25.1 22.5 -24 22.5z" />
+        <path
+            android:fillColor="@color/bot_visual_chat_in_text"
+            android:pathData="M-24 29.5L-14 29.5C-12.9 29.5 -12 30.4 -12 31.5L-12 31.5C-12 32.6 -12.9 33.5 -14 33.5L-24 33.5C-25.1 33.5 -26 32.6 -26 31.5L-26 31.5C-26 30.4 -25.1 29.5 -24 29.5z" />
+    </group>
+    <path
+        android:strokeColor="@color/bot_visual_highlight"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M123 36C131 27 142 28 149 38M150.5 29.5L149.5 39L140.5 37" />
+</vector>
