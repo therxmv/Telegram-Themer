@@ -127,6 +127,7 @@ class SimpleThemeEditPresenter @Inject constructor(
 
     override fun onStateChange(themeState: ThemeState) {
         if (themeState == currentState) return
+        val view = viewOrNull ?: return
 
         val model = getPreviewColorsModel(themeState)
 
@@ -199,13 +200,13 @@ class SimpleThemeEditPresenter @Inject constructor(
     private fun renderOptionsCard() {
         val themeState = currentState ?: return
         val capabilities = getTemplateCapabilities(themeState)
-        view.renderOptionsCard(themeState, availableStyles, capabilities, recentAccentColors)
+        viewOrNull?.renderOptionsCard(themeState, availableStyles, capabilities, recentAccentColors)
     }
 
     private fun animatePreviewBackground(gradient: List<Int>) {
         previewAnimationJob?.cancel()
-        previewAnimationJob = lifecycleOwner.lifecycleScope.launch(mainDispatcher) {
-            view.startPreviewAnimation(gradient.toIntArray())
+        previewAnimationJob = lifecycleOwnerOrNull?.lifecycleScope?.launch(mainDispatcher) {
+            viewOrNull?.startPreviewAnimation(gradient.toIntArray())
         }
     }
 }

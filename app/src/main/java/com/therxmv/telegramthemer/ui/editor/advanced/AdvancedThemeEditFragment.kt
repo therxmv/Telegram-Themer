@@ -48,7 +48,7 @@ class AdvancedThemeEditFragment : BaseBindingFragment<FragmentAdvancedThemeEditB
     }
 
     override fun setPreviewColors(colors: PreviewColorsModel) {
-        requireActivity().runOnUiThread {
+        runOnUiThreadWithView {
             binding.chatListPreview.setColors(colors)
             binding.chatPreview.setColors(colors)
         }

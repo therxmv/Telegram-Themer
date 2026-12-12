@@ -154,7 +154,7 @@ class SimpleThemeEditFragment : BaseBindingFragment<FragmentSimpleThemeEditBindi
         capabilities: TemplateCapabilities,
         recentAccentColors: List<Int>,
     ) {
-        requireActivity().runOnUiThread {
+        runOnUiThreadWithView {
             applyAccentSwatches(recentAccentColors, themeState.accent)
 
             val styleIds = styles.map { it.id }
@@ -239,7 +239,7 @@ class SimpleThemeEditFragment : BaseBindingFragment<FragmentSimpleThemeEditBindi
     }
 
     override fun setPreviewColors(colors: PreviewColorsModel) {
-        requireActivity().runOnUiThread {
+        runOnUiThreadWithView {
             setPreviewGradient(colors.previewGradient.toIntArray())
             binding.chatListPreview.setColors(colors)
             binding.chatPreview.setColors(colors)
@@ -247,7 +247,7 @@ class SimpleThemeEditFragment : BaseBindingFragment<FragmentSimpleThemeEditBindi
     }
 
     override fun setPlatformSelection(platform: Platform) {
-        requireActivity().runOnUiThread {
+        runOnUiThreadWithView {
             // Defer until the row has a final, stable measured width - reading widths any
             // earlier (e.g. straight off doOnPreDraw) can catch an intermediate ConstraintLayout
             // percent-width pass and produce a wrong (too small) offset.
