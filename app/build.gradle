@@ -16,7 +16,7 @@ android {
         versionCode appConfig.versionCode
         versionName appConfig.versionName
 
-        resConfigs 'uk_UA'
+        resConfigs 'en', 'uk-rUA', 'ru-rRU'
         vectorDrawables.useSupportLibrary = true
     }
 
