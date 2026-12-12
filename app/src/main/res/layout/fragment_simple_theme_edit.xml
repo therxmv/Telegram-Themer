@@ -44,6 +44,17 @@
         app:layout_constraintBottom_toBottomOf="@id/preview_background"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <View
+        android:id="@+id/photo_button"
+        android:layout_width="45dp"
+        android:layout_height="45dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/photo_button"
+        android:contentDescription="@string/add_photo_label"
+        app:layout_constraintBottom_toBottomOf="@id/preview_background"
+        app:layout_constraintEnd_toStartOf="@id/advanced_edit_button"
+        app:layout_goneMarginEnd="14dp" />
+
     <androidx.core.widget.NestedScrollView
         android:id="@+id/options_scroll"
         android:layout_width="match_parent"

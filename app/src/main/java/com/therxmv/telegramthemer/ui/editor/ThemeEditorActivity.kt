@@ -12,6 +12,7 @@ import android.widget.Toast
 import androidx.core.content.FileProvider
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.updatePadding
+import androidx.fragment.app.DialogFragment
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.setupWithNavController
@@ -19,8 +20,12 @@ import com.google.android.play.core.review.ReviewManager
 import com.therxmv.telegramthemer.BuildConfig
 import com.therxmv.telegramthemer.R
 import com.therxmv.telegramthemer.databinding.ActivityThemeEditorBinding
+import com.therxmv.telegramthemer.domain.model.BotSheetCase
+import com.therxmv.telegramthemer.domain.model.PromoConfig
 import com.therxmv.telegramthemer.ui.base.BaseBindingActivity
 import com.therxmv.telegramthemer.ui.editor.advanced.AdvancedThemeEditFragment
+import com.therxmv.telegramthemer.ui.editor.bot.BotSheetFragment
+import com.therxmv.telegramthemer.ui.editor.bot.BotSheetListener
 import com.therxmv.telegramthemer.ui.editor.help.HelpDialogFragment
 import com.therxmv.telegramthemer.ui.editor.picker.ColorPickerBottomSheetFragment
 import com.therxmv.telegramthemer.ui.editor.picker.ColorPickerSubscriber
@@ -29,11 +34,13 @@ import javax.inject.Inject
 
 class ThemeEditorActivity : BaseBindingActivity<ActivityThemeEditorBinding>(),
     ThemeEditorContract.View,
-    ColorPickerSubscriber {
+    ColorPickerSubscriber,
+    BotSheetListener {
 
     companion object {
         private const val TELEGRAM_PACKAGE = "org.telegram.messenger"
         private const val TELEGRAM_WEB_PACKAGE = "org.telegram.messenger.web"
+        private const val SESSION_KEY = "Session"
     }
 
     @Inject
@@ -48,8 +55,24 @@ class ThemeEditorActivity : BaseBindingActivity<ActivityThemeEditorBinding>(),
         setContentView(ActivityThemeEditorBinding::inflate)
         splashScreen.setKeepOnScreenCondition { !presenter.areTemplatesReady }
         handleEdgeToEdge()
+        presenter.restoreSession(savedInstanceState?.getString(SESSION_KEY))
         presenter.attachView(this@ThemeEditorActivity)
         setUpActionBar()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        presenter.onStart()
+    }
+
+    override fun onStop() {
+        presenter.onStop()
+        super.onStop()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(SESSION_KEY, presenter.saveSession())
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
@@ -158,6 +181,49 @@ class ThemeEditorActivity : BaseBindingActivity<ActivityThemeEditorBinding>(),
             if (task.isSuccessful) {
                 reviewManager.launchReviewFlow(this, task.result)
             }
+        }
+    }
+
+    override fun openAdvancedEditor() {
+        val navController = binding.navHostFragment.getFragment<NavHostFragment>().navController
+        if (navController.currentDestination?.id != R.id.simpleThemeEditFragment) return
+
+        navController.navigate(R.id.action_simpleThemeEditFragment_to_advancedThemeEditFragment)
+    }
+
+    override val isBotSheetOpen: Boolean
+        get() = supportFragmentManager.findFragmentByTag(BotSheetFragment.TAG) != null
+
+    override fun showBotSheet(case: BotSheetCase, content: PromoConfig.Case): Boolean {
+        val fragmentManager = supportFragmentManager
+        if (fragmentManager.isStateSaved || fragmentManager.fragments.any { it is DialogFragment }) return false
+
+        val language = getString(R.string.bot_sheet_language)
+        BotSheetFragment
+            .createInstance(case, content.titleIn(language), content.textIn(language))
+            .show(fragmentManager, BotSheetFragment.TAG)
+        fragmentManager.executePendingTransactions()
+
+        return true
+    }
+
+    override fun onBotSheetOpenTelegram(case: BotSheetCase) {
+        presenter.onBotSheetOpenTelegram(case)
+    }
+
+    override fun onBotSheetDeclined(case: BotSheetCase) {
+        presenter.onBotSheetDeclined(case)
+    }
+
+    override fun openTelegram(link: String) {
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(link)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        val telegramIntent = getTelegramPackageIfExists()?.let { Intent(intent).setPackage(it) }
+
+        val isOpened = listOfNotNull(telegramIntent, intent).any {
+            runCatching { startActivity(it) }.isSuccess
+        }
+        if (!isOpened) {
+            Toast.makeText(this, getString(R.string.something_went_wrong), Toast.LENGTH_LONG).show()
         }
     }
 

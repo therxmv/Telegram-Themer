@@ -39,6 +39,11 @@ android {
     kotlinOptions {
         jvmTarget = '11'
     }
+    testOptions {
+        unitTests.all {
+            systemProperty 'themer.versionName', appConfig.versionName
+        }
+    }
 }
 
 dependencies {
@@ -66,6 +71,8 @@ dependencies {
     implementation appDependencies.appCompat
     implementation appDependencies.material
     implementation appDependencies.constraintLayout
+
+    testImplementation appDependencies.junit
 }
 
 tasks.register("printVersion") {

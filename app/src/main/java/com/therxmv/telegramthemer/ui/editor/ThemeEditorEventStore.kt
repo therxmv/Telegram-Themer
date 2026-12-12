@@ -30,6 +30,8 @@ sealed interface ThemeEditorEvent {
     data object ResetOverwrittenColors : ThemeEditorEvent
     data class ChangePlatform(val platform: Platform) : ThemeEditorEvent
     data object ExportTheme : ThemeEditorEvent
+    data object OpenAdvancedEditor : ThemeEditorEvent
+    data object AddPhoto : ThemeEditorEvent
     data class SubscribeOnColorChanges(val listener: ThemeStateListener) : ThemeEditorEvent
     data class UnsubscribeFromColorChanges(val listener: ThemeStateListener) : ThemeEditorEvent
 }

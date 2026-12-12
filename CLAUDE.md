@@ -58,6 +58,22 @@ present). `Injector` builds the root `ThemerAppComponent` from `ThemerApplicatio
     talk to each other (e.g. advanced fragment opening the color picker, options sheet triggering export)
     without direct references; `ThemeEditorPresenter` is the central collector and owns the canonical
     `themeState`, broadcasting changes to registered `ThemeStateListener`s.
+  - `editor/bot` — `BotSheetFragment`, the sheet that sends users to the Themer bot (see Bot sheet below).
+
+## Bot sheet
+
+One bottom sheet with four cases (`BotSheetCase`: photo button, iOS export, advanced editor, promo at session
+start) opens the bot's Mini App on the current theme. "Not now" continues with the export or the advanced editor.
+
+- `app/src/main/assets/promo.json` holds each case's on/off switch, the texts (`en` required, `uk`, `ru`) and the
+  pause. Release builds download it from `main` in the daily template sync, so a push to `main` that changes only this
+  file reaches users without a release (`release.yml` ignores it). An invalid file is dropped and the last good one
+  is kept (`PromoConfig.parse`, `PromoConfigDataSource`).
+- `BotSheetRules` decides when a case may show: a pause per case and one case per session; the photo case follows
+  neither.
+- `domain/ThemeLink.kt` must build the same values as Themer-web's `packages/theme-core/src/link.ts`. The source
+  codes are fixed.
+- The sheet's texts never mention price, buying, credits or gifts, because of Google Play's payments policy.
 
 ## Code style
 

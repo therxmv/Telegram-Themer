@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "pause": { "days": 5, "opens": 10, "exports": 10 },
+  "cases": {
+    "photo": {
+      "enabled": true,
+      "title": {
+        "en": "Add a photo",
+        "uk": "Додати фото",
+        "ru": "Добавить фото"
+      },
+      "text": {
+        "en": "Photo wallpapers are made in the Themer bot. It opens with your current theme.",
+        "uk": "Фото на тло чату додають у боті Themer. Він відкриється з вашою поточною темою.",
+        "ru": "Фото на фон чата добавляют в боте Themer. Он откроется с вашей текущей темой."
+      }
+    },
+    "ios_export": {
+      "enabled": true,
+      "title": {
+        "en": "Export for iOS",
+        "uk": "Експорт для iOS",
+        "ru": "Экспорт для iOS"
+      },
+      "text": {
+        "en": "The Themer bot sends the iOS theme file straight to your Telegram chat.",
+        "uk": "Бот Themer надсилає файл теми для iOS одразу у ваш чат у Telegram.",
+        "ru": "Бот Themer отправляет файл темы для iOS сразу в ваш чат в Telegram."
+      }
+    },
+    "advanced": {
+      "enabled": true,
+      "title": {
+        "en": "Advanced editor",
+        "uk": "Розширений редактор",
+        "ru": "Расширенный редактор"
+      },
+      "text": {
+        "en": "The Themer bot has a better advanced editor, with a more detailed preview and see-through message bubbles.",
+        "uk": "У боті Themer розширений редактор кращий: з детальнішим превʼю та прозорими повідомленнями.",
+        "ru": "В боте Themer расширенный редактор лучше: с более подробным превью и прозрачными сообщениями."
+      }
+    },
+    "promo": {
+      "enabled": true,
+      "title": {
+        "en": "Themer in Telegram",
+        "uk": "Themer у Telegram",
+        "ru": "Themer в Telegram"
+      },
+      "text": {
+        "en": "Themer is now in Telegram. Make themes with photo wallpapers, for Android and iOS.",
+        "uk": "Themer тепер у Telegram. Створюйте теми з фото на тлі чату для Android та iOS.",
+        "ru": "Themer теперь в Telegram. Создавайте темы с фото на фоне чата для Android и iOS."
+      }
+    }
+  }
+}

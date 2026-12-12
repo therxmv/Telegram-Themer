@@ -2,14 +2,17 @@ package com.therxmv.telegramthemer.data.source
 
 import com.therxmv.telegramthemer.data.extensions.jsonToMap
 import com.therxmv.telegramthemer.domain.model.Platform
+import com.therxmv.telegramthemer.domain.model.PromoConfig
 import com.therxmv.telegramthemer.domain.model.TemplateFiles
 import com.therxmv.telegramthemer.domain.model.TemplatesIndex
+import com.therxmv.telegramthemer.domain.source.PromoConfigSource
 import com.therxmv.telegramthemer.domain.source.TemplateLocalSource
 import com.therxmv.telegramthemer.domain.source.TemplateRemoteSource
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
@@ -22,7 +25,8 @@ import javax.inject.Named
  * Release-build [TemplateRemoteSource]: downloads `templates_index.json`
  * and, per the styles it lists, every `{platform}_{styleId}_{light|dark}.json`
  * template from GitHub, validating and caching each independently via
- * [TemplateLocalSource]. See `TemplateRemoteSource` for the never-throws
+ * [TemplateLocalSource], plus the bot sheet's `promo.json` via
+ * [PromoConfigSource]. See `TemplateRemoteSource` for the never-throws
  * contract this fulfils.
  *
  * Lives under `src/release/` on purpose - the debug build uses a no-op
@@ -34,6 +38,7 @@ class TemplateRemoteDataSource @Inject constructor(
     private val okHttpClient: OkHttpClient,
     @Named("IO") private val ioDispatcher: CoroutineDispatcher,
     private val templateLocalSource: TemplateLocalSource,
+    private val promoConfigSource: PromoConfigSource,
 ) : TemplateRemoteSource {
 
     companion object {
@@ -45,6 +50,17 @@ class TemplateRemoteDataSource @Inject constructor(
         val elapsedSinceLastSync = System.currentTimeMillis() - templateLocalSource.getLastSyncedAt()
         if (elapsedSinceLastSync < SYNC_TTL_MILLIS) return@withContext
 
+        coroutineScope {
+            launch { runCatching { fetchAndCachePromoConfig() } }
+            fetchAndCacheTemplates()
+        }
+
+        // Recorded regardless of individual file outcomes, so one bad file
+        // doesn't force a full retry storm on every subsequent app open.
+        templateLocalSource.markSynced()
+    }
+
+    private suspend fun fetchAndCacheTemplates() {
         // Fetch the index first so the template file list below reflects any
         // just-downloaded styles; a failure here just keeps the existing
         // cached/bundled index (and its template files) as-is.
@@ -65,10 +81,11 @@ class TemplateRemoteDataSource @Inject constructor(
                 async { runCatching { fetchAndCacheTemplate(fileName) } }
             }.awaitAll()
         }
+    }
 
-        // Recorded regardless of individual file outcomes, so one bad file
-        // doesn't force a full retry storm on every subsequent app open.
-        templateLocalSource.markSynced()
+    private fun fetchAndCachePromoConfig() {
+        val body = fetchBody(PromoConfig.FILE_NAME) ?: return
+        promoConfigSource.save(body)
     }
 
     private fun fetchAndCacheIndex() {

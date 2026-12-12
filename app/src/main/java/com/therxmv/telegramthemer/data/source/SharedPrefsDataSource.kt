@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.therxmv.telegramthemer.domain.model.BotSheetHistory
 import com.therxmv.telegramthemer.domain.model.ThemeState
 import com.therxmv.telegramthemer.domain.source.SharedPrefsSource
 import kotlinx.coroutines.flow.firstOrNull
@@ -21,6 +22,7 @@ class SharedPrefsDataSource @Inject constructor(
     private val themeStateKey = stringPreferencesKey("ThemeStateKey")
     private val recentAccentColorsKey = stringPreferencesKey("RecentAccentColorsKey")
     private val lastReviewRequestTimestampKey = longPreferencesKey("LastReviewRequestTimestampKey")
+    private val botSheetHistoryKey = stringPreferencesKey("BotSheetHistoryKey")
 
     override fun saveThemeState(themeState: ThemeState) {
         runBlocking {
@@ -53,6 +55,17 @@ class SharedPrefsDataSource @Inject constructor(
     override fun getLastReviewRequestTimestamp(): Long =
         runBlocking {
             lastReviewRequestTimestampKey.getValue() ?: 0L
+        }
+
+    override fun saveBotSheetHistory(history: BotSheetHistory) {
+        runBlocking {
+            botSheetHistoryKey.saveValue(history.toJson())
+        }
+    }
+
+    override fun getBotSheetHistory(): BotSheetHistory =
+        runBlocking {
+            botSheetHistoryKey.getValue()?.toObject<BotSheetHistory>() ?: BotSheetHistory()
         }
 
     private suspend fun <T> Preferences.Key<T>.saveValue(value: T) {
