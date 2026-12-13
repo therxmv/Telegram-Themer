@@ -20,6 +20,16 @@ abstract class BaseBindingFragment<B: ViewBinding> : DaggerFragment() {
         return binding.root
     }
 
+    /**
+     * Runs [action] on the main thread, or drops it when the view is gone by then: theme updates come from a
+     * background thread and can arrive while the screen is being recreated.
+     */
+    protected fun runOnUiThreadWithView(action: () -> Unit) {
+        activity?.runOnUiThread {
+            if (_binding != null) action()
+        }
+    }
+
     override fun onDestroyView() {
         _binding = null
         super.onDestroyView()

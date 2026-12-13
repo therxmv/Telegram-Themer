@@ -1,7 +1,7 @@
 ext {
     appConfig = [
-            versionCode      : 400,
-            versionName      : "4.0.0",
+            versionCode      : 410,
+            versionName      : "4.1.0",
             applicationId    : "com.therxmv.telegramthemer",
             minSdkVersion    : 23,
             compileSdkVersion: 36,
@@ -22,6 +22,7 @@ ext {
     okhttp_version = "4.12.0"
     splash_screen_version = "1.0.1"
     review_version = "2.0.2"
+    junit_version = "4.13.2"
 
     appDependencies = [
             coreKtx               : "androidx.core:core-ktx:$core_ktx_version",
@@ -43,6 +44,7 @@ ext {
             dataStore             : "androidx.datastore:datastore-preferences:$data_store_version",
             okhttp                : "com.squareup.okhttp3:okhttp:$okhttp_version",
             splashScreen          : "androidx.core:core-splashscreen:$splash_screen_version",
-            review                : "com.google.android.play:review:$review_version"
+            review                : "com.google.android.play:review:$review_version",
+            junit                 : "junit:junit:$junit_version"
     ]
 }

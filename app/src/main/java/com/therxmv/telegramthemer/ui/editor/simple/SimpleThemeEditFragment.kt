@@ -15,7 +15,6 @@ import android.widget.ArrayAdapter
 import android.widget.LinearLayout
 import androidx.core.view.doOnLayout
 import androidx.core.view.doOnPreDraw
-import androidx.navigation.fragment.findNavController
 import com.google.android.material.color.MaterialColors
 import com.therxmv.preview.model.PreviewColorsModel
 import com.therxmv.telegramthemer.R
@@ -71,7 +70,6 @@ class SimpleThemeEditFragment : BaseBindingFragment<FragmentSimpleThemeEditBindi
         binding.chatPreview.doOnPreDraw { // Fragment should wait until preview is drawn
             presenter.attachView(this@SimpleThemeEditFragment)
         }
-        setUpAdvancedButton()
     }
 
     override fun onCreateAnimator(transit: Int, enter: Boolean, nextAnim: Int): Animator {
@@ -128,13 +126,26 @@ class SimpleThemeEditFragment : BaseBindingFragment<FragmentSimpleThemeEditBindi
         }
     }
 
-    private fun setUpAdvancedButton() {
+    override fun setUpAdvancedButton(onClick: () -> Unit) {
         binding.advancedEditButton.setOnClickListener {
             val layers = it.background as LayerDrawable
             layers.findDrawableByLayerId(R.id.edit_background).animateToCircle(requireContext())
 
-            findNavController().navigate(R.id.action_simpleThemeEditFragment_to_advancedThemeEditFragment)
+            onClick()
         }
+    }
+
+    override fun setUpPhotoButton(onClick: () -> Unit) {
+        binding.photoButton.setOnClickListener {
+            val layers = it.background as LayerDrawable
+            layers.findDrawableByLayerId(R.id.photo_background).animateToCircle(requireContext())
+
+            onClick()
+        }
+    }
+
+    override fun setPhotoButtonVisible(isVisible: Boolean) {
+        binding.photoButton.visibility = isVisible.toVisibility()
     }
 
     override fun renderOptionsCard(
@@ -143,7 +154,7 @@ class SimpleThemeEditFragment : BaseBindingFragment<FragmentSimpleThemeEditBindi
         capabilities: TemplateCapabilities,
         recentAccentColors: List<Int>,
     ) {
-        requireActivity().runOnUiThread {
+        runOnUiThreadWithView {
             applyAccentSwatches(recentAccentColors, themeState.accent)
 
             val styleIds = styles.map { it.id }
@@ -228,7 +239,7 @@ class SimpleThemeEditFragment : BaseBindingFragment<FragmentSimpleThemeEditBindi
     }
 
     override fun setPreviewColors(colors: PreviewColorsModel) {
-        requireActivity().runOnUiThread {
+        runOnUiThreadWithView {
             setPreviewGradient(colors.previewGradient.toIntArray())
             binding.chatListPreview.setColors(colors)
             binding.chatPreview.setColors(colors)
@@ -236,7 +247,7 @@ class SimpleThemeEditFragment : BaseBindingFragment<FragmentSimpleThemeEditBindi
     }
 
     override fun setPlatformSelection(platform: Platform) {
-        requireActivity().runOnUiThread {
+        runOnUiThreadWithView {
             // Defer until the row has a final, stable measured width - reading widths any
             // earlier (e.g. straight off doOnPreDraw) can catch an intermediate ConstraintLayout
             // percent-width pass and produce a wrong (too small) offset.

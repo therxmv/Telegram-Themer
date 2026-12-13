@@ -42,6 +42,7 @@ class AdvancedThemeEditPresenter @Inject constructor(
 
     override fun onStateChange(themeState: ThemeState) {
         if (themeState == currentState) return
+        val view = viewOrNull ?: return
 
         val model = getPreviewColorsModel(themeState)
         view.setPreviewColors(model)
