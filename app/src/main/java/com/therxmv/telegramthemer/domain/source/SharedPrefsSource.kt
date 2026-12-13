@@ -1,5 +1,6 @@
 package com.therxmv.telegramthemer.domain.source
 
+import com.therxmv.telegramthemer.domain.model.BotSheetHistory
 import com.therxmv.telegramthemer.domain.model.ThemeState
 
 interface SharedPrefsSource {
@@ -9,4 +10,6 @@ interface SharedPrefsSource {
     fun getRecentAccentColors(): List<Int>
     fun saveLastReviewRequestTimestamp(timestamp: Long)
     fun getLastReviewRequestTimestamp(): Long
+    fun saveBotSheetHistory(history: BotSheetHistory)
+    fun getBotSheetHistory(): BotSheetHistory
 }

@@ -20,6 +20,9 @@ interface SimpleThemeEditContract {
             onGradientToggled: (Boolean) -> Unit,
         )
         fun setUpExportButton(onClick: () -> Unit)
+        fun setUpAdvancedButton(onClick: () -> Unit)
+        fun setUpPhotoButton(onClick: () -> Unit)
+        fun setPhotoButtonVisible(isVisible: Boolean)
         fun setUpPlatformButtons(onAndroidClick: () -> Unit, onIosClick: () -> Unit)
         fun renderOptionsCard(
             themeState: ThemeState,

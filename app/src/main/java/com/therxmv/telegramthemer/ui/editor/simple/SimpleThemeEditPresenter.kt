@@ -1,9 +1,11 @@
 package com.therxmv.telegramthemer.ui.editor.simple
 
 import androidx.lifecycle.lifecycleScope
+import com.therxmv.telegramthemer.domain.model.BotSheetCase
 import com.therxmv.telegramthemer.domain.model.Platform
 import com.therxmv.telegramthemer.domain.model.TemplateStyle
 import com.therxmv.telegramthemer.domain.model.ThemeState
+import com.therxmv.telegramthemer.domain.source.PromoConfigSource
 import com.therxmv.telegramthemer.domain.usecase.GetAvailableStylesUseCase
 import com.therxmv.telegramthemer.domain.usecase.GetMonetAccentColorUseCase
 import com.therxmv.telegramthemer.domain.usecase.GetPreviewColorsModelUseCase
@@ -14,6 +16,7 @@ import com.therxmv.telegramthemer.ui.editor.ThemeEditorEvent
 import com.therxmv.telegramthemer.ui.editor.ThemeEditorEventProvider
 import com.therxmv.telegramthemer.ui.editor.ThemeStateListener
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -28,6 +31,7 @@ class SimpleThemeEditPresenter @Inject constructor(
     private val getRecentAccentColors: GetRecentAccentColorsUseCase,
     private val saveRecentAccentColors: SaveRecentAccentColorsUseCase,
     private val getMonetAccentColor: GetMonetAccentColorUseCase,
+    private val promoConfigSource: PromoConfigSource,
     @Named("Main") private val mainDispatcher: CoroutineDispatcher,
 ) : SimpleThemeEditContract.Presenter(), ThemeStateListener {
 
@@ -37,6 +41,7 @@ class SimpleThemeEditPresenter @Inject constructor(
     private var recentAccentColors: List<Int> = getRecentAccentColors()
 
     private var previewAnimationJob: Job? = null
+    private var photoButtonJob: Job? = null
 
     override fun attachView(view: SimpleThemeEditContract.View) {
         super.attachView(view)
@@ -84,6 +89,12 @@ class SimpleThemeEditPresenter @Inject constructor(
             setUpExportButton {
                 themeEditorEventProvider.eventFlow.update { ThemeEditorEvent.ExportTheme }
             }
+            setUpAdvancedButton {
+                themeEditorEventProvider.eventFlow.update { ThemeEditorEvent.OpenAdvancedEditor }
+            }
+            setUpPhotoButton {
+                themeEditorEventProvider.eventFlow.update { ThemeEditorEvent.AddPhoto }
+            }
             setUpPlatformButtons(
                 onAndroidClick = {
                     themeEditorEventProvider.eventFlow.update { ThemeEditorEvent.ChangePlatform(Platform.ANDROID) }
@@ -92,6 +103,13 @@ class SimpleThemeEditPresenter @Inject constructor(
                     themeEditorEventProvider.eventFlow.update { ThemeEditorEvent.ChangePlatform(Platform.IOS) }
                 },
             )
+        }
+
+        // Undispatched, so the button is already in place when the screen is first drawn.
+        photoButtonJob = lifecycleOwner.lifecycleScope.launch(mainDispatcher, CoroutineStart.UNDISPATCHED) {
+            promoConfigSource.config.collect {
+                view.setPhotoButtonVisible(it.enabledCase(BotSheetCase.PHOTO) != null)
+            }
         }
     }
 
@@ -102,11 +120,14 @@ class SimpleThemeEditPresenter @Inject constructor(
         currentState = null
         previewAnimationJob?.cancel()
         previewAnimationJob = null
+        photoButtonJob?.cancel()
+        photoButtonJob = null
         super.detachView()
     }
 
     override fun onStateChange(themeState: ThemeState) {
         if (themeState == currentState) return
+        val view = viewOrNull ?: return
 
         val model = getPreviewColorsModel(themeState)
 
@@ -179,13 +200,13 @@ class SimpleThemeEditPresenter @Inject constructor(
     private fun renderOptionsCard() {
         val themeState = currentState ?: return
         val capabilities = getTemplateCapabilities(themeState)
-        view.renderOptionsCard(themeState, availableStyles, capabilities, recentAccentColors)
+        viewOrNull?.renderOptionsCard(themeState, availableStyles, capabilities, recentAccentColors)
     }
 
     private fun animatePreviewBackground(gradient: List<Int>) {
         previewAnimationJob?.cancel()
-        previewAnimationJob = lifecycleOwner.lifecycleScope.launch(mainDispatcher) {
-            view.startPreviewAnimation(gradient.toIntArray())
+        previewAnimationJob = lifecycleOwnerOrNull?.lifecycleScope?.launch(mainDispatcher) {
+            viewOrNull?.startPreviewAnimation(gradient.toIntArray())
         }
     }
 }

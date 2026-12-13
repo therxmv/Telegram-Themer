@@ -87,7 +87,7 @@ lint/tmp/
 # lint/reports/
 
 app/src/androidTest
-app/src/test
+app/src/test/java/com/therxmv/telegramthemer/golden
 /.idea/kotlinc.xml
 /.idea/deploymentTargetDropDown.xml
 /.idea/misc.xml

@@ -3,9 +3,15 @@ package com.therxmv.telegramthemer.ui.editor
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.withResumed
 import com.therxmv.preview.utils.AtthemePreviewKeys
+import com.therxmv.telegramthemer.domain.BOT_USERNAME
+import com.therxmv.telegramthemer.domain.botLink
+import com.therxmv.telegramthemer.domain.model.BotSheetCase
 import com.therxmv.telegramthemer.domain.model.Platform
 import com.therxmv.telegramthemer.domain.model.ThemeState
+import com.therxmv.telegramthemer.domain.source.PromoConfigSource
+import com.therxmv.telegramthemer.domain.usecase.BotSheetRules
 import com.therxmv.telegramthemer.domain.usecase.GetAtthemeFileUseCase
 import com.therxmv.telegramthemer.domain.usecase.GetCachedThemeUseCase
 import com.therxmv.telegramthemer.domain.usecase.GetTemplateCapabilitiesUseCase
@@ -15,7 +21,6 @@ import com.therxmv.telegramthemer.domain.usecase.SyncTemplatesUseCase
 import com.therxmv.telegramthemer.ui.extensions.isMonetAvailable
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
@@ -24,6 +29,7 @@ import javax.inject.Named
 class ThemeEditorPresenter @Inject constructor(
     @Named("Default") private val defaultDispatcher: CoroutineDispatcher,
     @Named("IO") private val ioDispatcher: CoroutineDispatcher,
+    @Named("Main") private val mainDispatcher: CoroutineDispatcher,
     private val themeEditorEventProvider: ThemeEditorEventProvider,
     getCachedTheme: GetCachedThemeUseCase,
     private val saveTheme: SaveThemeUseCase,
@@ -31,12 +37,12 @@ class ThemeEditorPresenter @Inject constructor(
     private val syncTemplates: SyncTemplatesUseCase,
     private val getTemplateCapabilities: GetTemplateCapabilitiesUseCase,
     private val shouldRequestReview: ShouldRequestReviewUseCase,
+    private val promoConfigSource: PromoConfigSource,
+    private val botSheetRules: BotSheetRules,
 ) : ThemeEditorContract.Presenter() {
 
     companion object {
-        private const val SHARE_TEXT = "Theme made via play.google.com/store/apps/details?id=com.therxmv.telegramthemer"
-        private const val THERXMV_MENTION = "@therxmv_channel"
-        private const val BLANDO_MENTION = "@BlandoThemes"
+        const val SHARE_TEXT = "Tap the file, then Apply.\nMake your own theme: @$BOT_USERNAME"
 
         // Splash screen waits at most this long for the template sync before
         // dismissing anyway - the sync itself keeps running in the background
@@ -48,6 +54,11 @@ class ThemeEditorPresenter @Inject constructor(
     private var currentOverwrittenKey: AtthemePreviewKeys? = null
     private val listeners: MutableList<ThemeStateListener> = mutableListOf()
     private var collectJob: Job? = null
+    private var templatesReadyJob: Job? = null
+    private var isReviewChecked = false
+
+    @Volatile
+    private var exportJob: Job? = null
 
     @Volatile
     override var areTemplatesReady = false
@@ -57,7 +68,7 @@ class ThemeEditorPresenter @Inject constructor(
         super.attachView(view)
 
         val syncJob = lifecycleOwner.lifecycleScope.launch(ioDispatcher) { syncTemplates() }
-        lifecycleOwner.lifecycleScope.launch(ioDispatcher) {
+        templatesReadyJob = lifecycleOwner.lifecycleScope.launch(ioDispatcher) {
             // Only the wait is bounded - a slow syncJob is never cancelled here,
             // it just keeps caching whatever it can after the splash dismisses.
             withTimeoutOrNull(SPLASH_TIMEOUT_MS) { syncJob.join() }
@@ -69,8 +80,36 @@ class ThemeEditorPresenter @Inject constructor(
                 themeEditorEventProvider.eventFlow.collect(::collectThemeEvent)
             }
         }
+    }
 
-        if (shouldRequestReview()) {
+    override fun onStart() {
+        botSheetRules.onStart()
+
+        val lifecycle = lifecycleOwner.lifecycle
+        lifecycleOwner.lifecycleScope.launch(mainDispatcher) {
+            templatesReadyJob?.join()
+            lifecycle.withResumed { showStartPrompts() }
+        }
+    }
+
+    override fun onStop() {
+        botSheetRules.onStop()
+    }
+
+    override fun saveSession(): String? = botSheetRules.saveSession()
+
+    override fun restoreSession(saved: String?) {
+        botSheetRules.restoreSession(saved)
+    }
+
+    private fun showStartPrompts() {
+        if (botSheetRules.takePromoCheck()) {
+            showBotSheet(BotSheetCase.PROMO)
+        }
+
+        if (isReviewChecked) return
+        isReviewChecked = true
+        if (!botSheetRules.isPromoShown && shouldRequestReview()) {
             view.requestInAppReview()
         }
     }
@@ -109,8 +148,19 @@ class ThemeEditorPresenter @Inject constructor(
             }
 
             is ThemeEditorEvent.ExportTheme -> {
-                val file = getAtthemeFile(themeState)
-                view.shareThemeFile(file)
+                if (themeState.platform == Platform.IOS) {
+                    showBotSheetOr(BotSheetCase.IOS_EXPORT) { exportTheme() }
+                } else {
+                    exportTheme()
+                }
+            }
+
+            is ThemeEditorEvent.OpenAdvancedEditor -> {
+                showBotSheetOr(BotSheetCase.ADVANCED) { view.openAdvancedEditor() }
+            }
+
+            is ThemeEditorEvent.AddPhoto -> {
+                showBotSheetOr(BotSheetCase.PHOTO) {}
             }
 
             is ThemeEditorEvent.SubscribeOnColorChanges -> {
@@ -122,7 +172,8 @@ class ThemeEditorPresenter @Inject constructor(
                 listeners.remove(event.listener)
             }
         }
-        themeEditorEventProvider.eventFlow.update { null } // clear event
+        // Clears only the handled event, so one emitted meanwhile still gets collected.
+        themeEditorEventProvider.eventFlow.compareAndSet(event, null)
     }
 
     override fun onColorChanged(color: Int) {
@@ -146,8 +197,48 @@ class ThemeEditorPresenter @Inject constructor(
         listeners.forEach { it.onColorPickerClosed() }
     }
 
-    override fun getShareDescription(): String =
-        "$SHARE_TEXT\n\n$THERXMV_MENTION\n$BLANDO_MENTION"
+    override fun getShareDescription(): String = SHARE_TEXT
+
+    override fun onBotSheetOpenTelegram(case: BotSheetCase) {
+        view.openTelegram(botLink(themeState, case))
+    }
+
+    override fun onBotSheetDeclined(case: BotSheetCase) {
+        when (case) {
+            BotSheetCase.IOS_EXPORT -> exportTheme()
+            BotSheetCase.ADVANCED -> view.openAdvancedEditor()
+            BotSheetCase.PHOTO, BotSheetCase.PROMO -> Unit
+        }
+    }
+
+    private fun showBotSheetOr(case: BotSheetCase, action: () -> Unit) {
+        lifecycleOwner.lifecycleScope.launch(mainDispatcher) {
+            // A second tap can arrive before the sheet covers the button.
+            if (view.isBotSheetOpen) return@launch
+
+            if (!showBotSheet(case)) action()
+        }
+    }
+
+    private fun showBotSheet(case: BotSheetCase): Boolean {
+        val config = promoConfigSource.config.value
+        if (!botSheetRules.canShow(case, config)) return false
+
+        val content = config.enabledCase(case) ?: return false
+        return view.showBotSheet(case, content).also { isShown ->
+            if (isShown) botSheetRules.onShown(case)
+        }
+    }
+
+    private fun exportTheme() {
+        if (exportJob?.isActive == true) return
+
+        exportJob = lifecycleOwner.lifecycleScope.launch(defaultDispatcher) {
+            val file = getAtthemeFile(themeState)
+            botSheetRules.onExport()
+            view.shareThemeFile(file)
+        }
+    }
 
     private fun updateThemeSate(newState: ThemeState) {
         themeState = clampToCapabilities(newState)

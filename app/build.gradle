@@ -16,7 +16,7 @@ android {
         versionCode appConfig.versionCode
         versionName appConfig.versionName
 
-        resConfigs 'uk_UA'
+        resConfigs 'en', 'uk-rUA', 'ru-rRU'
         vectorDrawables.useSupportLibrary = true
     }
 
@@ -38,6 +38,11 @@ android {
     }
     kotlinOptions {
         jvmTarget = '11'
+    }
+    testOptions {
+        unitTests.all {
+            systemProperty 'themer.versionName', appConfig.versionName
+        }
     }
 }
 
@@ -66,6 +71,8 @@ dependencies {
     implementation appDependencies.appCompat
     implementation appDependencies.material
     implementation appDependencies.constraintLayout
+
+    testImplementation appDependencies.junit
 }
 
 tasks.register("printVersion") {
