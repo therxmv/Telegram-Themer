@@ -1,7 +1,7 @@
 ext {
     appConfig = [
-            versionCode      : 400,
-            versionName      : "4.0.0",
+            versionCode      : 410,
+            versionName      : "4.1.0",
             applicationId    : "com.therxmv.telegramthemer",
             minSdkVersion    : 23,
             compileSdkVersion: 36,
