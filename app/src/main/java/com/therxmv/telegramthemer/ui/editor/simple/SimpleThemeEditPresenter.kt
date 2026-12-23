@@ -37,11 +37,12 @@ class SimpleThemeEditPresenter @Inject constructor(
 
     private var currentState: ThemeState? = null
     private var availableStyles: List<TemplateStyle> = emptyList()
+    private var botStyleCases: List<BotSheetCase> = emptyList()
 
     private var recentAccentColors: List<Int> = getRecentAccentColors()
 
     private var previewAnimationJob: Job? = null
-    private var photoButtonJob: Job? = null
+    private var promoConfigJob: Job? = null
 
     override fun attachView(view: SimpleThemeEditContract.View) {
         super.attachView(view)
@@ -63,8 +64,15 @@ class SimpleThemeEditPresenter @Inject constructor(
             }
             setUpStyleSelector { index ->
                 val state = currentState ?: return@setUpStyleSelector
-                val style = availableStyles.getOrNull(index) ?: return@setUpStyleSelector
-                updateThemeState(state.copy(style = style.id))
+                val style = availableStyles.getOrNull(index)
+                if (style != null) {
+                    updateThemeState(state.copy(style = style.id))
+                } else {
+                    // The field already shows the tapped name, so it goes back to the current style.
+                    renderOptionsCard()
+                    val case = botStyleCases.getOrNull(index - availableStyles.size) ?: return@setUpStyleSelector
+                    themeEditorEventProvider.eventFlow.update { ThemeEditorEvent.OpenBotStyle(case) }
+                }
             }
             setUpToggles(
                 onDarkToggled = { isDark ->
@@ -106,9 +114,10 @@ class SimpleThemeEditPresenter @Inject constructor(
         }
 
         // Undispatched, so the button is already in place when the screen is first drawn.
-        photoButtonJob = lifecycleOwner.lifecycleScope.launch(mainDispatcher, CoroutineStart.UNDISPATCHED) {
+        promoConfigJob = lifecycleOwner.lifecycleScope.launch(mainDispatcher, CoroutineStart.UNDISPATCHED) {
             promoConfigSource.config.collect {
                 view.setPhotoButtonVisible(it.enabledCase(BotSheetCase.PHOTO) != null)
+                renderOptionsCard()
             }
         }
     }
@@ -120,8 +129,8 @@ class SimpleThemeEditPresenter @Inject constructor(
         currentState = null
         previewAnimationJob?.cancel()
         previewAnimationJob = null
-        photoButtonJob?.cancel()
-        photoButtonJob = null
+        promoConfigJob?.cancel()
+        promoConfigJob = null
         super.detachView()
     }
 
@@ -200,7 +209,18 @@ class SimpleThemeEditPresenter @Inject constructor(
     private fun renderOptionsCard() {
         val themeState = currentState ?: return
         val capabilities = getTemplateCapabilities(themeState)
-        viewOrNull?.renderOptionsCard(themeState, availableStyles, capabilities, recentAccentColors)
+        val config = promoConfigSource.config.value
+        val availableIds = availableStyles.map { it.id }
+        botStyleCases = BotSheetCase.values().filter {
+            it.style != null && it.style.id !in availableIds && config.enabledCase(it) != null
+        }
+        viewOrNull?.renderOptionsCard(
+            themeState = themeState,
+            styles = availableStyles,
+            botStyles = botStyleCases.mapNotNull { it.style },
+            capabilities = capabilities,
+            recentAccentColors = recentAccentColors,
+        )
     }
 
     private fun animatePreviewBackground(gradient: List<Int>) {

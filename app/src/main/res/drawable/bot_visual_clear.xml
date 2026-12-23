@@ -1,0 +1,921 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="320dp"
+            android:height="160dp"
+            android:viewportWidth="320"
+            android:viewportHeight="160">
+            <path
+                android:fillColor="@color/bot_visual_phone_frame"
+                android:pathData="M45 11.5L147 11.5C157.77 11.5 166.5 20.23 166.5 31L166.5 201C166.5 211.77 157.77 220.5 147 220.5L45 220.5C34.23 220.5 25.5 211.77 25.5 201L25.5 31C25.5 20.23 34.23 11.5 45 11.5z" />
+            <path
+                android:fillColor="@color/bot_visual_chat_background"
+                android:pathData="M45 16L147 16C155.28 16 162 22.72 162 31L162 201C162 209.28 155.28 216 147 216L45 216C36.72 216 30 209.28 30 201L30 31C30 22.72 36.72 16 45 16z" />
+            <group>
+                <clip-path
+                    android:pathData="M45 16L147 16C155.28 16 162 22.72 162 31L162 201C162 209.28 155.28 216 147 216L45 216C36.72 216 30 209.28 30 201L30 31C30 22.72 36.72 16 45 16z" />
+                <group
+                    android:translateX="50"
+                    android:translateY="62"
+                    android:rotation="-12">
+                    <group
+                        android:name="g1"
+                        android:scaleX="0"
+                        android:scaleY="0">
+                        <path
+                            android:fillColor="@color/bot_visual_clear_pattern"
+                            android:pathData="M-31 0a31 31 0 1 0 62 0a31 31 0 1 0 -62 0z" />
+                    </group>
+                </group>
+                <group
+                    android:translateX="146"
+                    android:translateY="84"
+                    android:rotation="22">
+                    <group
+                        android:name="g2"
+                        android:scaleX="0"
+                        android:scaleY="0">
+                        <path
+                            android:fillColor="@color/bot_visual_clear_pattern"
+                            android:pathData="M-25 0a25 25 0 1 0 50 0a25 25 0 1 0 -50 0z" />
+                    </group>
+                </group>
+                <group
+                    android:translateX="72"
+                    android:translateY="128"
+                    android:rotation="14">
+                    <group
+                        android:name="g3"
+                        android:scaleX="0"
+                        android:scaleY="0">
+                        <path
+                            android:fillColor="@color/bot_visual_clear_pattern"
+                            android:pathData="M-36 0a36 36 0 1 0 72 0a36 36 0 1 0 -72 0z" />
+                    </group>
+                </group>
+                <group
+                    android:translateX="148"
+                    android:translateY="158"
+                    android:rotation="-20">
+                    <group
+                        android:name="g4"
+                        android:scaleX="0"
+                        android:scaleY="0">
+                        <path
+                            android:fillColor="@color/bot_visual_clear_pattern"
+                            android:pathData="M-31 0a31 31 0 1 0 62 0a31 31 0 1 0 -62 0z" />
+                    </group>
+                </group>
+                <group
+                    android:translateX="50"
+                    android:translateY="62"
+                    android:rotation="-12">
+                    <group
+                        android:name="g5"
+                        android:scaleX="0"
+                        android:scaleY="0">
+                        <path
+                            android:fillColor="@color/bot_visual_clear_pattern"
+                            android:pathData="M27.65 -4.39Q34.1 0 27.65 4.39Q21.19 8.78 22.65 16.45Q24.11 24.11 16.45 22.65Q8.78 21.19 4.39 27.65Q0 34.1 -4.39 27.65Q-8.78 21.19 -16.45 22.65Q-24.11 24.11 -22.65 16.45Q-21.19 8.78 -27.65 4.39Q-34.1 0 -27.65 -4.39Q-21.19 -8.78 -22.65 -16.45Q-24.11 -24.11 -16.45 -22.65Q-8.78 -21.19 -4.39 -27.65Q0 -34.1 4.39 -27.65Q8.78 -21.19 16.45 -22.65Q24.11 -24.11 22.65 -16.45Q21.19 -8.78 27.65 -4.39z" />
+                    </group>
+                </group>
+                <group
+                    android:translateX="146"
+                    android:translateY="84"
+                    android:rotation="22">
+                    <group
+                        android:name="g6"
+                        android:scaleX="0"
+                        android:scaleY="0">
+                        <path
+                            android:fillColor="@color/bot_visual_clear_pattern"
+                            android:pathData="M22.3 -3.54Q27.5 0 22.3 3.54Q17.09 7.08 18.27 13.26Q19.45 19.45 13.26 18.27Q7.08 17.09 3.54 22.3Q0 27.5 -3.54 22.3Q-7.08 17.09 -13.26 18.27Q-19.45 19.45 -18.27 13.26Q-17.09 7.08 -22.3 3.54Q-27.5 0 -22.3 -3.54Q-17.09 -7.08 -18.27 -13.26Q-19.45 -19.45 -13.26 -18.27Q-7.08 -17.09 -3.54 -22.3Q0 -27.5 3.54 -22.3Q7.08 -17.09 13.26 -18.27Q19.45 -19.45 18.27 -13.26Q17.09 -7.08 22.3 -3.54z" />
+                    </group>
+                </group>
+                <group
+                    android:translateX="72"
+                    android:translateY="128"
+                    android:rotation="14">
+                    <group
+                        android:name="g7"
+                        android:scaleX="0"
+                        android:scaleY="0">
+                        <path
+                            android:fillColor="@color/bot_visual_clear_pattern"
+                            android:pathData="M32.11 -5.1Q39.6 0 32.11 5.1Q24.61 10.19 26.31 19.1Q28 28 19.1 26.31Q10.19 24.61 5.1 32.11Q0 39.6 -5.1 32.11Q-10.19 24.61 -19.1 26.31Q-28 28 -26.31 19.1Q-24.61 10.19 -32.11 5.1Q-39.6 0 -32.11 -5.1Q-24.61 -10.19 -26.31 -19.1Q-28 -28 -19.1 -26.31Q-10.19 -24.61 -5.1 -32.11Q0 -39.6 5.1 -32.11Q10.19 -24.61 19.1 -26.31Q28 -28 26.31 -19.1Q24.61 -10.19 32.11 -5.1z" />
+                    </group>
+                </group>
+                <group
+                    android:translateX="148"
+                    android:translateY="158"
+                    android:rotation="-20">
+                    <group
+                        android:name="g8"
+                        android:scaleX="0"
+                        android:scaleY="0">
+                        <path
+                            android:fillColor="@color/bot_visual_clear_pattern"
+                            android:pathData="M27.65 -4.39Q34.1 0 27.65 4.39Q21.19 8.78 22.65 16.45Q24.11 24.11 16.45 22.65Q8.78 21.19 4.39 27.65Q0 34.1 -4.39 27.65Q-8.78 21.19 -16.45 22.65Q-24.11 24.11 -22.65 16.45Q-21.19 8.78 -27.65 4.39Q-34.1 0 -27.65 -4.39Q-21.19 -8.78 -22.65 -16.45Q-24.11 -24.11 -16.45 -22.65Q-8.78 -21.19 -4.39 -27.65Q0 -34.1 4.39 -27.65Q8.78 -21.19 16.45 -22.65Q24.11 -24.11 22.65 -16.45Q21.19 -8.78 27.65 -4.39z" />
+                    </group>
+                </group>
+            </group>
+            <path
+                android:name="p9"
+                android:fillAlpha="0"
+                android:fillColor="@color/bot_visual_chat_background"
+                android:pathData="M45 16L147 16C155.28 16 162 22.72 162 31L162 181C162 189.28 155.28 196 147 196L45 196C36.72 196 30 189.28 30 181L30 31C30 22.72 36.72 16 45 16z" />
+            <path
+                android:fillColor="@color/bot_visual_chat_background"
+                android:pathData="M30 42V31C30 22.72 36.72 16 45 16H147C155.28 16 162 22.72 162 31V42z" />
+            <path
+                android:fillColor="@color/bot_visual_chat_icon"
+                android:pathData="M42 24L46 24C47.66 24 49 25.34 49 27L49 31C49 32.66 47.66 34 46 34L42 34C40.34 34 39 32.66 39 31L39 27C39 25.34 40.34 24 42 24z" />
+            <path
+                android:name="p10"
+                android:fillColor="@color/bot_visual_chat_accent"
+                android:pathData="M56.5 29a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0z" />
+            <path
+                android:fillColor="@color/bot_visual_chat_icon"
+                android:pathData="M79.3 23.5L112.7 23.5C113.97 23.5 115 24.53 115 25.8L115 25.8C115 27.07 113.97 28.1 112.7 28.1L79.3 28.1C78.03 28.1 77 27.07 77 25.8L77 25.8C77 24.53 78.03 23.5 79.3 23.5z" />
+            <path
+                android:fillColor="@color/bot_visual_chat_subtitle"
+                android:pathData="M79 30.8L99 30.8C100.1 30.8 101 31.7 101 32.8L101 32.8C101 33.9 100.1 34.8 99 34.8L79 34.8C77.9 34.8 77 33.9 77 32.8L77 32.8C77 31.7 77.9 30.8 79 30.8z" />
+            <path
+                android:fillColor="@color/bot_visual_chat_icon"
+                android:pathData="M150.5 23L150.5 23C151.88 23 153 24.12 153 25.5L153 32.5C153 33.88 151.88 35 150.5 35L150.5 35C149.12 35 148 33.88 148 32.5L148 25.5C148 24.12 149.12 23 150.5 23z" />
+            <path
+                android:name="p11"
+                android:fillColor="@color/bot_visual_chat_in_bubble"
+                android:pathData="M45 50L103 50C107.42 50 111 53.58 111 58L111 58C111 62.42 107.42 66 103 66L45 66C40.58 66 37 62.42 37 58L37 58C37 53.58 40.58 50 45 50z" />
+            <path
+                android:fillColor="@color/bot_visual_chat_in_text"
+                android:pathData="M47 56L101 56C102.1 56 103 56.9 103 58L103 58C103 59.1 102.1 60 101 60L47 60C45.9 60 45 59.1 45 58L45 58C45 56.9 45.9 56 47 56z" />
+            <path
+                android:name="p12"
+                android:fillColor="@color/bot_visual_chat_out_bubble"
+                android:pathData="M80 71L146 71C150.97 71 155 75.03 155 80L155 100C155 104.97 150.97 109 146 109L80 109C75.03 109 71 104.97 71 100L71 80C71 75.03 75.03 71 80 71z" />
+            <path
+                android:name="p13"
+                android:fillColor="@color/bot_visual_chat_background"
+                android:pathData="M80.3 78L80.3 78C81.02 78 81.6 78.58 81.6 79.3L81.6 89.7C81.6 90.42 81.02 91 80.3 91L80.3 91C79.58 91 79 90.42 79 89.7L79 79.3C79 78.58 79.58 78 80.3 78z" />
+            <path
+                android:name="p14"
+                android:fillColor="@color/bot_visual_chat_background"
+                android:pathData="M87.1 78.3L110.9 78.3C112.06 78.3 113 79.24 113 80.4L113 80.4C113 81.56 112.06 82.5 110.9 82.5L87.1 82.5C85.94 82.5 85 81.56 85 80.4L85 80.4C85 79.24 85.94 78.3 87.1 78.3z" />
+            <path
+                android:name="p15"
+                android:fillColor="@color/bot_visual_chat_background"
+                android:pathData="M87 86.3L127 86.3C128.1 86.3 129 87.2 129 88.3L129 88.3C129 89.4 128.1 90.3 127 90.3L87 90.3C85.9 90.3 85 89.4 85 88.3L85 88.3C85 87.2 85.9 86.3 87 86.3z" />
+            <path
+                android:name="p16"
+                android:fillColor="@color/bot_visual_chat_background"
+                android:pathData="M81.2 97.5L138.8 97.5C140.02 97.5 141 98.48 141 99.7L141 99.7C141 100.92 140.02 101.9 138.8 101.9L81.2 101.9C79.98 101.9 79 100.92 79 99.7L79 99.7C79 98.48 79.98 97.5 81.2 97.5z" />
+            <path
+                android:name="p17"
+                android:fillColor="@color/bot_visual_chat_in_bubble"
+                android:pathData="M45 114L89 114C93.42 114 97 117.58 97 122L97 122C97 126.42 93.42 130 89 130L45 130C40.58 130 37 126.42 37 122L37 122C37 117.58 40.58 114 45 114z" />
+            <path
+                android:fillColor="@color/bot_visual_chat_in_text"
+                android:pathData="M47 120L87 120C88.1 120 89 120.9 89 122L89 122C89 123.1 88.1 124 87 124L47 124C45.9 124 45 123.1 45 122L45 122C45 120.9 45.9 120 47 120z" />
+            <path
+                android:name="p18"
+                android:fillColor="@color/bot_visual_chat_out_bubble"
+                android:pathData="M97 135L147 135C151.42 135 155 138.58 155 143L155 143C155 147.42 151.42 151 147 151L97 151C92.58 151 89 147.42 89 143L89 143C89 138.58 92.58 135 97 135z" />
+            <path
+                android:name="p19"
+                android:fillColor="@color/bot_visual_chat_background"
+                android:pathData="M99 141L145 141C146.1 141 147 141.9 147 143L147 143C147 144.1 146.1 145 145 145L99 145C97.9 145 97 144.1 97 143L97 143C97 141.9 97.9 141 99 141z" />
+            <path
+                android:fillColor="@color/bot_visual_shadow"
+                android:pathData="M200 37L294 37C301.73 37 308 43.27 308 51L308 121C308 128.73 301.73 135 294 135L200 135C192.27 135 186 128.73 186 121L186 51C186 43.27 192.27 37 200 37z" />
+            <path
+                android:fillColor="@color/bot_visual_picker_card"
+                android:pathData="M198 33L292 33C299.73 33 306 39.27 306 47L306 117C306 124.73 299.73 131 292 131L198 131C190.27 131 184 124.73 184 117L184 47C184 39.27 190.27 33 198 33z" />
+            <path
+                android:fillColor="@color/bot_visual_chat_icon"
+                android:pathData="M200.5 48L241.5 48C242.88 48 244 49.12 244 50.5L244 50.5C244 51.88 242.88 53 241.5 53L200.5 53C199.12 53 198 51.88 198 50.5L198 50.5C198 49.12 199.12 48 200.5 48z" />
+            <path
+                android:fillColor="@color/bot_visual_chat_subtitle"
+                android:pathData="M200 58.5L266 58.5C267.1 58.5 268 59.4 268 60.5L268 60.5C268 61.6 267.1 62.5 266 62.5L200 62.5C198.9 62.5 198 61.6 198 60.5L198 60.5C198 59.4 198.9 58.5 200 58.5z" />
+            <path
+                android:fillColor="@color/bot_visual_clear_tile"
+                android:pathData="M202 85L214 85C218.42 85 222 88.58 222 93L222 105C222 109.42 218.42 113 214 113L202 113C197.58 113 194 109.42 194 105L194 93C194 88.58 197.58 85 202 85z" />
+            <group
+                android:translateX="208"
+                android:translateY="99">
+                <path
+                    android:fillColor="@color/bot_visual_violet"
+                    android:pathData="M-8.5 0a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0z" />
+            </group>
+            <path
+                android:fillColor="@color/bot_visual_clear_tile"
+                android:pathData="M239 85L251 85C255.42 85 259 88.58 259 93L259 105C259 109.42 255.42 113 251 113L239 113C234.58 113 231 109.42 231 105L231 93C231 88.58 234.58 85 239 85z" />
+            <group
+                android:translateX="245"
+                android:translateY="99">
+                <path
+                    android:fillColor="@color/bot_visual_violet"
+                    android:pathData="M7.58 -1.2Q9.35 0 7.58 1.2Q5.81 2.41 6.21 4.51Q6.61 6.61 4.51 6.21Q2.41 5.81 1.2 7.58Q0 9.35 -1.2 7.58Q-2.41 5.81 -4.51 6.21Q-6.61 6.61 -6.21 4.51Q-5.81 2.41 -7.58 1.2Q-9.35 0 -7.58 -1.2Q-5.81 -2.41 -6.21 -4.51Q-6.61 -6.61 -4.51 -6.21Q-2.41 -5.81 -1.2 -7.58Q0 -9.35 1.2 -7.58Q2.41 -5.81 4.51 -6.21Q6.61 -6.61 6.21 -4.51Q5.81 -2.41 7.58 -1.2z" />
+            </group>
+            <path
+                android:fillColor="@color/bot_visual_clear_tile"
+                android:pathData="M276 85L288 85C292.42 85 296 88.58 296 93L296 105C296 109.42 292.42 113 288 113L276 113C271.58 113 268 109.42 268 105L268 93C268 88.58 271.58 85 276 85z" />
+            <group
+                android:translateX="282"
+                android:translateY="99">
+                <path
+                    android:fillColor="@color/bot_visual_violet"
+                    android:pathData="M-4.2 -6.45L4.2 -6.45C5.44 -6.45 6.45 -5.44 6.45 -4.2L6.45 4.2C6.45 5.44 5.44 6.45 4.2 6.45L-4.2 6.45C-5.44 6.45 -6.45 5.44 -6.45 4.2L-6.45 -4.2C-6.45 -5.44 -5.44 -6.45 -4.2 -6.45z" />
+            </group>
+            <group
+                android:name="g20">
+                <path
+                    android:name="p21"
+                    android:strokeAlpha="0"
+                    android:strokeColor="@color/bot_visual_violet"
+                    android:strokeWidth="2"
+                    android:strokeLineCap="butt"
+                    android:strokeLineJoin="miter"
+                    android:pathData="M202 82.5L214 82.5C219.8 82.5 224.5 87.2 224.5 93L224.5 105C224.5 110.8 219.8 115.5 214 115.5L202 115.5C196.2 115.5 191.5 110.8 191.5 105L191.5 93C191.5 87.2 196.2 82.5 202 82.5z" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="g1">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:startOffset="1150"
+                    android:duration="450"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_pop" />
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:startOffset="3100"
+                    android:duration="300"
+                    android:valueFrom="1"
+                    android:valueTo="0"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_standard" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:startOffset="1150"
+                    android:duration="450"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_pop" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:startOffset="3100"
+                    android:duration="300"
+                    android:valueFrom="1"
+                    android:valueTo="0"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_standard" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="g2">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:startOffset="1220"
+                    android:duration="450"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_pop" />
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:startOffset="3100"
+                    android:duration="300"
+                    android:valueFrom="1"
+                    android:valueTo="0"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_standard" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:startOffset="1220"
+                    android:duration="450"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_pop" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:startOffset="3100"
+                    android:duration="300"
+                    android:valueFrom="1"
+                    android:valueTo="0"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_standard" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="g3">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:startOffset="1290"
+                    android:duration="450"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_pop" />
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:startOffset="3100"
+                    android:duration="300"
+                    android:valueFrom="1"
+                    android:valueTo="0"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_standard" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:startOffset="1290"
+                    android:duration="450"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_pop" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:startOffset="3100"
+                    android:duration="300"
+                    android:valueFrom="1"
+                    android:valueTo="0"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_standard" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="g4">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:startOffset="1360"
+                    android:duration="450"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_pop" />
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:startOffset="3100"
+                    android:duration="300"
+                    android:valueFrom="1"
+                    android:valueTo="0"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_standard" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:startOffset="1360"
+                    android:duration="450"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_pop" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:startOffset="3100"
+                    android:duration="300"
+                    android:valueFrom="1"
+                    android:valueTo="0"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_standard" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="g5">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:startOffset="3300"
+                    android:duration="450"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_pop" />
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:startOffset="6100"
+                    android:duration="1"
+                    android:valueFrom="0"
+                    android:valueTo="0"
+                    android:valueType="floatType"
+                    android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:startOffset="3300"
+                    android:duration="450"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_pop" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:startOffset="6100"
+                    android:duration="1"
+                    android:valueFrom="0"
+                    android:valueTo="0"
+                    android:valueType="floatType"
+                    android:interpolator="@android:anim/linear_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="g6">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:startOffset="3370"
+                    android:duration="450"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_pop" />
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:startOffset="6100"
+                    android:duration="1"
+                    android:valueFrom="0"
+                    android:valueTo="0"
+                    android:valueType="floatType"
+                    android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:startOffset="3370"
+                    android:duration="450"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_pop" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:startOffset="6100"
+                    android:duration="1"
+                    android:valueFrom="0"
+                    android:valueTo="0"
+                    android:valueType="floatType"
+                    android:interpolator="@android:anim/linear_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="g7">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:startOffset="3440"
+                    android:duration="450"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_pop" />
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:startOffset="6100"
+                    android:duration="1"
+                    android:valueFrom="0"
+                    android:valueTo="0"
+                    android:valueType="floatType"
+                    android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:startOffset="3440"
+                    android:duration="450"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_pop" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:startOffset="6100"
+                    android:duration="1"
+                    android:valueFrom="0"
+                    android:valueTo="0"
+                    android:valueType="floatType"
+                    android:interpolator="@android:anim/linear_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="g8">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:startOffset="3510"
+                    android:duration="450"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_pop" />
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:startOffset="6100"
+                    android:duration="1"
+                    android:valueFrom="0"
+                    android:valueTo="0"
+                    android:valueType="floatType"
+                    android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:startOffset="3510"
+                    android:duration="450"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_pop" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:startOffset="6100"
+                    android:duration="1"
+                    android:valueFrom="0"
+                    android:valueTo="0"
+                    android:valueType="floatType"
+                    android:interpolator="@android:anim/linear_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="p9">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="fillAlpha"
+                    android:startOffset="5500"
+                    android:duration="600"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_standard" />
+                <objectAnimator
+                    android:propertyName="fillAlpha"
+                    android:startOffset="6200"
+                    android:duration="1"
+                    android:valueFrom="0"
+                    android:valueTo="0"
+                    android:valueType="floatType"
+                    android:interpolator="@android:anim/linear_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="p10">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="fillColor"
+                    android:startOffset="1150"
+                    android:duration="450"
+                    android:valueFrom="@color/bot_visual_chat_accent"
+                    android:valueTo="@color/bot_visual_violet"
+                    android:valueType="colorType"
+                    android:interpolator="@anim/bot_visual_standard" />
+                <objectAnimator
+                    android:propertyName="fillColor"
+                    android:startOffset="5500"
+                    android:duration="600"
+                    android:valueFrom="@color/bot_visual_violet"
+                    android:valueTo="@color/bot_visual_chat_accent"
+                    android:valueType="colorType"
+                    android:interpolator="@anim/bot_visual_standard" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="p11">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="fillColor"
+                    android:startOffset="1150"
+                    android:duration="450"
+                    android:valueFrom="@color/bot_visual_chat_in_bubble"
+                    android:valueTo="@color/bot_visual_clear_in_bubble"
+                    android:valueType="colorType"
+                    android:interpolator="@anim/bot_visual_standard" />
+                <objectAnimator
+                    android:propertyName="fillColor"
+                    android:startOffset="5500"
+                    android:duration="600"
+                    android:valueFrom="@color/bot_visual_clear_in_bubble"
+                    android:valueTo="@color/bot_visual_chat_in_bubble"
+                    android:valueType="colorType"
+                    android:interpolator="@anim/bot_visual_standard" />
+                <objectAnimator
+                    android:propertyName="fillAlpha"
+                    android:startOffset="1150"
+                    android:duration="450"
+                    android:valueFrom="1"
+                    android:valueTo="0.65"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_standard" />
+                <objectAnimator
+                    android:propertyName="fillAlpha"
+                    android:startOffset="5500"
+                    android:duration="600"
+                    android:valueFrom="0.65"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_standard" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="p12">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="fillColor"
+                    android:startOffset="1150"
+                    android:duration="450"
+                    android:valueFrom="@color/bot_visual_chat_out_bubble"
+                    android:valueTo="@color/bot_visual_clear_out_bubble"
+                    android:valueType="colorType"
+                    android:interpolator="@anim/bot_visual_standard" />
+                <objectAnimator
+                    android:propertyName="fillColor"
+                    android:startOffset="5500"
+                    android:duration="600"
+                    android:valueFrom="@color/bot_visual_clear_out_bubble"
+                    android:valueTo="@color/bot_visual_chat_out_bubble"
+                    android:valueType="colorType"
+                    android:interpolator="@anim/bot_visual_standard" />
+                <objectAnimator
+                    android:propertyName="fillAlpha"
+                    android:startOffset="1150"
+                    android:duration="450"
+                    android:valueFrom="1"
+                    android:valueTo="0.65"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_standard" />
+                <objectAnimator
+                    android:propertyName="fillAlpha"
+                    android:startOffset="5500"
+                    android:duration="600"
+                    android:valueFrom="0.65"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_standard" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="p13">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="fillColor"
+                    android:startOffset="1150"
+                    android:duration="450"
+                    android:valueFrom="@color/bot_visual_chat_background"
+                    android:valueTo="@color/bot_visual_violet"
+                    android:valueType="colorType"
+                    android:interpolator="@anim/bot_visual_standard" />
+                <objectAnimator
+                    android:propertyName="fillColor"
+                    android:startOffset="5500"
+                    android:duration="600"
+                    android:valueFrom="@color/bot_visual_violet"
+                    android:valueTo="@color/bot_visual_chat_background"
+                    android:valueType="colorType"
+                    android:interpolator="@anim/bot_visual_standard" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="p14">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="fillColor"
+                    android:startOffset="1150"
+                    android:duration="450"
+                    android:valueFrom="@color/bot_visual_chat_background"
+                    android:valueTo="@color/bot_visual_violet"
+                    android:valueType="colorType"
+                    android:interpolator="@anim/bot_visual_standard" />
+                <objectAnimator
+                    android:propertyName="fillColor"
+                    android:startOffset="5500"
+                    android:duration="600"
+                    android:valueFrom="@color/bot_visual_violet"
+                    android:valueTo="@color/bot_visual_chat_background"
+                    android:valueType="colorType"
+                    android:interpolator="@anim/bot_visual_standard" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="p15">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="fillColor"
+                    android:startOffset="1150"
+                    android:duration="450"
+                    android:valueFrom="@color/bot_visual_chat_background"
+                    android:valueTo="@color/bot_visual_chat_in_text"
+                    android:valueType="colorType"
+                    android:interpolator="@anim/bot_visual_standard" />
+                <objectAnimator
+                    android:propertyName="fillColor"
+                    android:startOffset="5500"
+                    android:duration="600"
+                    android:valueFrom="@color/bot_visual_chat_in_text"
+                    android:valueTo="@color/bot_visual_chat_background"
+                    android:valueType="colorType"
+                    android:interpolator="@anim/bot_visual_standard" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="p16">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="fillColor"
+                    android:startOffset="1150"
+                    android:duration="450"
+                    android:valueFrom="@color/bot_visual_chat_background"
+                    android:valueTo="@color/bot_visual_chat_in_text"
+                    android:valueType="colorType"
+                    android:interpolator="@anim/bot_visual_standard" />
+                <objectAnimator
+                    android:propertyName="fillColor"
+                    android:startOffset="5500"
+                    android:duration="600"
+                    android:valueFrom="@color/bot_visual_chat_in_text"
+                    android:valueTo="@color/bot_visual_chat_background"
+                    android:valueType="colorType"
+                    android:interpolator="@anim/bot_visual_standard" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="p17">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="fillColor"
+                    android:startOffset="1150"
+                    android:duration="450"
+                    android:valueFrom="@color/bot_visual_chat_in_bubble"
+                    android:valueTo="@color/bot_visual_clear_in_bubble"
+                    android:valueType="colorType"
+                    android:interpolator="@anim/bot_visual_standard" />
+                <objectAnimator
+                    android:propertyName="fillColor"
+                    android:startOffset="5500"
+                    android:duration="600"
+                    android:valueFrom="@color/bot_visual_clear_in_bubble"
+                    android:valueTo="@color/bot_visual_chat_in_bubble"
+                    android:valueType="colorType"
+                    android:interpolator="@anim/bot_visual_standard" />
+                <objectAnimator
+                    android:propertyName="fillAlpha"
+                    android:startOffset="1150"
+                    android:duration="450"
+                    android:valueFrom="1"
+                    android:valueTo="0.65"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_standard" />
+                <objectAnimator
+                    android:propertyName="fillAlpha"
+                    android:startOffset="5500"
+                    android:duration="600"
+                    android:valueFrom="0.65"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_standard" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="p18">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="fillColor"
+                    android:startOffset="1150"
+                    android:duration="450"
+                    android:valueFrom="@color/bot_visual_chat_out_bubble"
+                    android:valueTo="@color/bot_visual_clear_out_bubble"
+                    android:valueType="colorType"
+                    android:interpolator="@anim/bot_visual_standard" />
+                <objectAnimator
+                    android:propertyName="fillColor"
+                    android:startOffset="5500"
+                    android:duration="600"
+                    android:valueFrom="@color/bot_visual_clear_out_bubble"
+                    android:valueTo="@color/bot_visual_chat_out_bubble"
+                    android:valueType="colorType"
+                    android:interpolator="@anim/bot_visual_standard" />
+                <objectAnimator
+                    android:propertyName="fillAlpha"
+                    android:startOffset="1150"
+                    android:duration="450"
+                    android:valueFrom="1"
+                    android:valueTo="0.65"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_standard" />
+                <objectAnimator
+                    android:propertyName="fillAlpha"
+                    android:startOffset="5500"
+                    android:duration="600"
+                    android:valueFrom="0.65"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_standard" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="p19">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="fillColor"
+                    android:startOffset="1150"
+                    android:duration="450"
+                    android:valueFrom="@color/bot_visual_chat_background"
+                    android:valueTo="@color/bot_visual_chat_in_text"
+                    android:valueType="colorType"
+                    android:interpolator="@anim/bot_visual_standard" />
+                <objectAnimator
+                    android:propertyName="fillColor"
+                    android:startOffset="5500"
+                    android:duration="600"
+                    android:valueFrom="@color/bot_visual_chat_in_text"
+                    android:valueTo="@color/bot_visual_chat_background"
+                    android:valueType="colorType"
+                    android:interpolator="@anim/bot_visual_standard" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="g20">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="translateX"
+                    android:startOffset="2850"
+                    android:duration="350"
+                    android:valueFrom="0"
+                    android:valueTo="37"
+                    android:valueType="floatType"
+                    android:interpolator="@anim/bot_visual_standard" />
+                <objectAnimator
+                    android:propertyName="translateX"
+                    android:startOffset="6300"
+                    android:duration="1"
+                    android:valueFrom="0"
+                    android:valueTo="0"
+                    android:valueType="floatType"
+                    android:interpolator="@android:anim/linear_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="p21">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="strokeAlpha"
+                    android:startOffset="750"
+                    android:duration="300"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator
+                    android:propertyName="strokeAlpha"
+                    android:startOffset="5500"
+                    android:duration="600"
+                    android:valueFrom="1"
+                    android:valueTo="0"
+                    android:valueType="floatType"
+                    android:interpolator="@android:anim/linear_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>

@@ -163,6 +163,10 @@ class ThemeEditorPresenter @Inject constructor(
                 showBotSheetOr(BotSheetCase.PHOTO) {}
             }
 
+            is ThemeEditorEvent.OpenBotStyle -> {
+                showBotSheetOr(event.case) {}
+            }
+
             is ThemeEditorEvent.SubscribeOnColorChanges -> {
                 listeners.add(event.listener)
                 event.listener.onStateChange(themeState)
@@ -207,7 +211,7 @@ class ThemeEditorPresenter @Inject constructor(
         when (case) {
             BotSheetCase.IOS_EXPORT -> exportTheme()
             BotSheetCase.ADVANCED -> view.openAdvancedEditor()
-            BotSheetCase.PHOTO, BotSheetCase.PROMO -> Unit
+            BotSheetCase.PHOTO, BotSheetCase.PROMO, BotSheetCase.CLEAR, BotSheetCase.DUO -> Unit
         }
     }
 

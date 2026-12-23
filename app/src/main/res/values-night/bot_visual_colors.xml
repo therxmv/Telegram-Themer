@@ -18,6 +18,14 @@
     <color name="bot_visual_chat_out_bubble">#299FE9</color>
     <color name="bot_visual_chat_out_bubble_themed">#D88E5A</color>
     <color name="bot_visual_chat_subtitle">#D3D3D3</color>
+    <color name="bot_visual_clear_in_bubble">#383838</color>
+    <color name="bot_visual_clear_out_bubble">#42356C</color>
+    <color name="bot_visual_clear_pattern">#3A2F5C</color>
+    <color name="bot_visual_clear_tile">#282338</color>
+    <color name="bot_visual_duo_first">#E0568F</color>
+    <color name="bot_visual_duo_in_bubble">#2A2A2A</color>
+    <color name="bot_visual_duo_out_bubble">#383838</color>
+    <color name="bot_visual_duo_second">#09BFA4</color>
     <color name="bot_visual_highlight">#6EBEF0</color>
     <color name="bot_visual_phone_frame">#4A6070</color>
     <color name="bot_visual_photo_leaf">#17343A</color>

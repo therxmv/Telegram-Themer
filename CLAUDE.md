@@ -62,15 +62,17 @@ present). `Injector` builds the root `ThemerAppComponent` from `ThemerApplicatio
 
 ## Bot sheet
 
-One bottom sheet with four cases (`BotSheetCase`: photo button, iOS export, advanced editor, promo at session
-start) opens the bot's Mini App on the current theme. "Not now" continues with the export or the advanced editor.
+One bottom sheet with six cases (`BotSheetCase`: photo button, iOS export, advanced editor, promo at session
+start, and the bot-only styles Clear and Duo) opens the bot's Mini App on the current theme. "Not now" continues with the export or the advanced editor.
 
 - `app/src/main/assets/promo.json` holds each case's on/off switch, the texts (`en` required, `uk`, `ru`) and the
   pause. Release builds download it from `main` in the daily template sync, so a push to `main` that changes only this
   file reaches users without a release (`release.yml` ignores it). An invalid file is dropped and the last good one
   is kept (`PromoConfig.parse`, `PromoConfigDataSource`).
-- `BotSheetRules` decides when a case may show: a pause per case and one case per session; the photo case follows
-  neither.
+- `BotSheetRules` decides when a case may show: a pause per case and one case per session; the photo and style cases
+  (`isAskedFor`) follow neither.
+- A case with a `style` is a placeholder in the style picker: tapping it keeps the current style and opens the bot on
+  the tapped one. It is hidden when its case is off in `promo.json` or the app has its own template for that style.
 - `domain/ThemeLink.kt` must build the same values as Themer-web's `packages/theme-core/src/link.ts`. The source
   codes are fixed.
 - `BotSheetVisual` shows each case's looping picture (`bot_visual_<case>.xml`), or `bot_visual_<case>_still.xml` when

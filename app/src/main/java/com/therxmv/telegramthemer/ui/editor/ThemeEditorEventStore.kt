@@ -1,6 +1,7 @@
 package com.therxmv.telegramthemer.ui.editor
 
 import com.therxmv.preview.utils.AtthemePreviewKeys
+import com.therxmv.telegramthemer.domain.model.BotSheetCase
 import com.therxmv.telegramthemer.domain.model.Platform
 import com.therxmv.telegramthemer.domain.model.ThemeState
 import kotlinx.coroutines.flow.Flow
@@ -32,6 +33,7 @@ sealed interface ThemeEditorEvent {
     data object ExportTheme : ThemeEditorEvent
     data object OpenAdvancedEditor : ThemeEditorEvent
     data object AddPhoto : ThemeEditorEvent
+    data class OpenBotStyle(val case: BotSheetCase) : ThemeEditorEvent
     data class SubscribeOnColorChanges(val listener: ThemeStateListener) : ThemeEditorEvent
     data class UnsubscribeFromColorChanges(val listener: ThemeStateListener) : ThemeEditorEvent
 }
