@@ -15,8 +15,10 @@ private const val AMOLED = 2
 private const val GRADIENT = 4
 private val STYLE_ID = Regex("[a-z0-9_-]{1,32}")
 
-fun botLink(theme: ThemeState, case: BotSheetCase): String =
-    "https://t.me/$BOT_USERNAME?startapp=${encodeThemeLink(theme, case.sourceCode)}"
+fun botLink(theme: ThemeState, case: BotSheetCase): String {
+    val opened = case.style?.let { theme.copy(style = it.id) } ?: theme
+    return "https://t.me/$BOT_USERNAME?startapp=${encodeThemeLink(opened, case.sourceCode)}"
+}
 
 /** Mirrors `encodeThemeLink` in Themer-web's `packages/theme-core/src/link.ts`. */
 @OptIn(ExperimentalEncodingApi::class)

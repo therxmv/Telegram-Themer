@@ -13,7 +13,7 @@ import javax.inject.Singleton
 
 /**
  * Decides when the bot sheet may show: each case waits out its own pause, and at most one case shows
- * per session. [BotSheetCase.PHOTO] is asked for by the user, so it follows neither rule.
+ * per session. A case the user asked for ([BotSheetCase.isAskedFor]) follows neither rule.
  *
  * A session outlives the activity (rotation, a trip to Telegram) and ends after [SESSION_GAP_MILLIS] in
  * the background. It lives in memory, so [saveSession]/[restoreSession] carry it over a process restore.
@@ -79,14 +79,14 @@ class BotSheetRules @Inject constructor(
     @Synchronized
     fun canShow(case: BotSheetCase, config: PromoConfig, now: Long = System.currentTimeMillis()): Boolean = when {
         config.enabledCase(case) == null -> false
-        case == BotSheetCase.PHOTO -> true
+        case.isAskedFor -> true
         session?.shownCase != null -> false
         else -> isPauseOver(case, config.pause, now)
     }
 
     @Synchronized
     fun onShown(case: BotSheetCase, now: Long = System.currentTimeMillis()) {
-        if (case == BotSheetCase.PHOTO) return
+        if (case.isAskedFor) return
 
         session = session?.copy(shownCase = case)
         updateHistory {

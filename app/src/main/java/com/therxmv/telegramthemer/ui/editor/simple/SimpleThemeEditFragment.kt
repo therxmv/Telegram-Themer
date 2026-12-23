@@ -55,7 +55,7 @@ class SimpleThemeEditFragment : BaseBindingFragment<FragmentSimpleThemeEditBindi
     // Rendering-only cache so the style dropdown's adapter isn't rebuilt on
     // every render pass (this screen re-renders on every ThemeState change,
     // including continuous ones like dragging the custom color picker).
-    private var lastStyleIds: List<String>? = null
+    private var lastStyleIds: Pair<List<String>, List<String>>? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -151,16 +151,17 @@ class SimpleThemeEditFragment : BaseBindingFragment<FragmentSimpleThemeEditBindi
     override fun renderOptionsCard(
         themeState: ThemeState,
         styles: List<TemplateStyle>,
+        botStyles: List<TemplateStyle>,
         capabilities: TemplateCapabilities,
         recentAccentColors: List<Int>,
     ) {
         runOnUiThreadWithView {
             applyAccentSwatches(recentAccentColors, themeState.accent)
 
-            val styleIds = styles.map { it.id }
+            val styleIds = styles.map { it.id } to botStyles.map { it.id }
             if (styleIds != lastStyleIds) {
                 binding.baseSelectorItems.setAdapter(
-                    ArrayAdapter(requireContext(), R.layout.dropdown_item, styles.map { it.label })
+                    ArrayAdapter(requireContext(), R.layout.dropdown_item, (styles + botStyles).map { it.label })
                 )
                 lastStyleIds = styleIds
             }

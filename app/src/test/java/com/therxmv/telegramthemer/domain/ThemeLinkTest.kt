@@ -34,7 +34,7 @@ class ThemeLinkTest {
     @Test
     fun `keeps the source codes fixed`() {
         assertEquals(
-            mapOf("photo" to 3, "ios_export" to 4, "advanced" to 7, "promo" to 8),
+            mapOf("photo" to 3, "ios_export" to 4, "advanced" to 7, "promo" to 8, "clear" to 8, "duo" to 8),
             BotSheetCase.values().associate { it.id to it.sourceCode },
         )
     }
@@ -60,5 +60,11 @@ class ThemeLinkTest {
         val black = ThemeState(style = "default", accent = 0xFF000000.toInt(), isDark = true, isAmoled = true)
 
         assertEquals("https://t.me/ThemerApp?startapp=v1AAAAAAdkZWZhdWx0AwN-", botLink(black, BotSheetCase.PHOTO))
+    }
+
+    @Test
+    fun `opens a bot style's sheet on that style, in the current colour`() {
+        assertEquals("https://t.me/ThemerApp?startapp=v1ALW2WgVjbGVhcgUIhw", botLink(soza, BotSheetCase.CLEAR))
+        assertEquals("https://t.me/ThemerApp?startapp=v1ALW2WgNkdW8FCLA", botLink(soza, BotSheetCase.DUO))
     }
 }
