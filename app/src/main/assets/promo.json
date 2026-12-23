@@ -53,6 +53,32 @@
         "uk": "Themer тепер у Telegram. Створюйте теми з фото на тлі чату для Android та iOS.",
         "ru": "Themer теперь в Telegram. Создавайте темы с фото на фоне чата для Android и iOS."
       }
+    },
+    "clear": {
+      "enabled": true,
+      "title": {
+        "en": "Clear style",
+        "uk": "Стиль Clear",
+        "ru": "Стиль Clear"
+      },
+      "text": {
+        "en": "See-through messages over a chat pattern you pick. Make it in the Themer bot, starting from your current color.",
+        "uk": "Прозорі повідомлення поверх візерунка, який обираєте ви. Створіть таку тему в боті Themer на основі вашого поточного кольору.",
+        "ru": "Прозрачные сообщения поверх узора, который выбираете вы. Создайте такую тему в боте Themer на основе вашего текущего цвета."
+      }
+    },
+    "duo": {
+      "enabled": true,
+      "title": {
+        "en": "Duo style",
+        "uk": "Стиль Duo",
+        "ru": "Стиль Duo"
+      },
+      "text": {
+        "en": "Two colors in one theme. The Themer bot matches a second color to your current one, or you pick your own.",
+        "uk": "Два кольори в одній темі. Бот Themer добере другий колір до вашого поточного, або оберіть свій.",
+        "ru": "Два цвета в одной теме. Бот Themer подберёт второй цвет к вашему текущему, или выберите свой."
+      }
     }
   }
 }

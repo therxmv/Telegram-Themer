@@ -38,6 +38,8 @@ class BotSheetVisual(case: BotSheetCase) {
             BotSheetCase.IOS_EXPORT -> R.drawable.bot_visual_ios_export to R.drawable.bot_visual_ios_export_still
             BotSheetCase.ADVANCED -> R.drawable.bot_visual_advanced to R.drawable.bot_visual_advanced_still
             BotSheetCase.PROMO -> R.drawable.bot_visual_promo to R.drawable.bot_visual_promo_still
+            BotSheetCase.CLEAR -> R.drawable.bot_visual_clear to R.drawable.bot_visual_clear_still
+            BotSheetCase.DUO -> R.drawable.bot_visual_duo to R.drawable.bot_visual_duo_still
         }
         animationRes = animated
         stillRes = still

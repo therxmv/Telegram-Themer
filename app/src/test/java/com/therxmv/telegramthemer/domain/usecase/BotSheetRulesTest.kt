@@ -2,6 +2,8 @@ package com.therxmv.telegramthemer.domain.usecase
 
 import com.therxmv.telegramthemer.domain.model.BotSheetCase
 import com.therxmv.telegramthemer.domain.model.BotSheetCase.ADVANCED
+import com.therxmv.telegramthemer.domain.model.BotSheetCase.CLEAR
+import com.therxmv.telegramthemer.domain.model.BotSheetCase.DUO
 import com.therxmv.telegramthemer.domain.model.BotSheetCase.IOS_EXPORT
 import com.therxmv.telegramthemer.domain.model.BotSheetCase.PHOTO
 import com.therxmv.telegramthemer.domain.model.BotSheetCase.PROMO
@@ -30,19 +32,19 @@ class BotSheetRulesTest {
     }
 
     @Test
-    fun `only one case shows per session, except the photo`() {
+    fun `only one case shows per session, except those the user asked for`() {
         rules.onStart(start)
         rules.onShown(PROMO, start)
 
         assertTrue(rules.isPromoShown)
         listOf(IOS_EXPORT, ADVANCED, PROMO).forEach { assertFalse(it.name, rules.canShow(it, config, start)) }
-        assertTrue(rules.canShow(PHOTO, config, start))
+        listOf(PHOTO, CLEAR, DUO).forEach { assertTrue(it.name, rules.canShow(it, config, start)) }
     }
 
     @Test
-    fun `showing the photo case doesn't use up the session`() {
+    fun `showing a case the user asked for doesn't use up the session`() {
         rules.onStart(start)
-        rules.onShown(PHOTO, start)
+        listOf(PHOTO, CLEAR, DUO).forEach { rules.onShown(it, start) }
 
         assertTrue(rules.canShow(ADVANCED, config, start))
         assertEquals(emptyMap<String, Any>(), prefs.history.shown)

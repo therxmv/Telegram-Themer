@@ -27,6 +27,7 @@ interface SimpleThemeEditContract {
         fun renderOptionsCard(
             themeState: ThemeState,
             styles: List<TemplateStyle>,
+            botStyles: List<TemplateStyle>,
             capabilities: TemplateCapabilities,
             recentAccentColors: List<Int>,
         )
